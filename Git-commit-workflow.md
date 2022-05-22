@@ -1,3 +1,5 @@
+<sup>This is a copy of [the same page at the Storeman Installer wiki](https://github.com/storeman-developers/harbour-storeman-installer/wiki/Git-commit-workflow), except for the project name, which is substituted in each of the first two lines.</sup>
+
 **Git commit workflow for sfos-upgrade**
 
 This is the commit workflow used for `sfos-upgrade`.
