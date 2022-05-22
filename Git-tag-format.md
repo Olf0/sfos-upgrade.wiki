@@ -1,4 +1,4 @@
-<sup>This is a copy of [the same page in the Storeman Installer wiki](https://github.com/storeman-developers/harbour-storeman-installer/wiki/Git-tag-format).</sup>
+<sup>This is a copy of [the same page at the Storeman Installer wiki](https://github.com/storeman-developers/harbour-storeman-installer/wiki/Git-tag-format).</sup>
 
 ### Summary
 
