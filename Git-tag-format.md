@@ -13,4 +13,4 @@ A proper way out of this dilemma is to use [the extended git tag naming scheme a
 
 ### Analysis of `tar_git`
 
-[Documented at the Storeman Wiki](https://github.com/storeman-developers/harbour-storeman/wiki/Analysis-of-tar_git).
+[Documented in the Storeman Wiki](https://github.com/storeman-developers/harbour-storeman/wiki/Analysis-of-tar_git).
