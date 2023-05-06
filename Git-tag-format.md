@@ -8,7 +8,7 @@ The <release> field is comprised of a natural number greater or equal to 1, whic
 
 Because alpha, beta, rc (release candidate) and release versions are tagged the same (just `<version>`), the version number must be stubbornly increased in the spec file and the corresponding git tag for all {alpha|beta|rc|release} versions to achieve the correct order of releases; i.e., solely increasing the `<release>` is not sufficient!
 
-A proper way out of this dilemma is to use [the extended git tag naming scheme as described for Storeman](https://github.com/storeman-developers/harbour-storeman/wiki/Git-tag-format).
+A proper way out of this dilemma is to use [an extended git tag naming scheme as described for Storeman](https://github.com/storeman-developers/harbour-storeman/wiki/Git-tag-format).
 
 
 ### Analysis of `tar_git`
