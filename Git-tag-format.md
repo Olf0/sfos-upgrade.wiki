@@ -1,16 +1,24 @@
 <sup>This is a copy of [the same page at the Storeman Installer wiki](https://github.com/storeman-developers/harbour-storeman-installer/wiki/Git-tag-format), except for the exemplary RPM name.</sup>
 
-### Summary
 
-For releases git tags are used which conform to `<version>` being a [semantic version](https://semver.org/), e.g., `1.2.4` as a tag name, which results at Jolla's OBS ([build.merproject.org](https://build.merproject.org/) which provides solely the [`tar_git`](#analysis-of-tar_git) plug-in) in, e.g., `sfos-upgrade-1.2.4-1.13.1.jolla.noarch.rpm` as the resulting RPM file name, with its spec file initially containing `Version: 1.2.4` and `Release: <release>`, but the release is overwritten later in the build process.
+## Summary
 
-The <release> field is comprised of a natural number greater or equal to 1, which might be prefixed with {alpha,beta,rc,release} (e.g., "beta3") and may additionally be postfixed with a plus character ("+"), the name of the packager and a release number chosen by her (e.g., "rc2+jane4").  `{alpha|beta|rc|release}` indicates the expected status of the software.  No other identifiers shall be used for any published version, but for the purpose of testing infrastructure other nonsensical identifiers as `adud` may be used, which do *not* trigger a build at GitHub and OBS, when configured accordingly; mind the sorting (`adud` < `alpha`).
+From 18 May 2023 on, for releases Git tags are used which must conform to `releaseN/<version>`, with `<version>` being a semantic version the `Version:` tag is set to (i.e., content of `%{version}`), plus `releaseN` set for the RPM `Release:` tag (i.e., content of `%{release}`) with `N` being a natural number ≥ 1.  For example, `release5/0.3.1` is a valid release tag name, which results at the SailfishOS-OBS ([build.sailfishos.org](https://build.sailfishos.org/)) in, e.g., `sfos-upgrade-0.3.1-1.13.1.jolla.armv7hl.rpm` as the resulting RPM file name, with its spec file initially containing `Version: 0.3.1` and `Release: release5`, but the release string is overwritten later in the build process.
 
-Because alpha, beta, rc (release candidate) and release versions are tagged the same (just `<version>`), the version number must be stubbornly increased in the spec file and the corresponding git tag for all {alpha|beta|rc|release} versions to achieve the correct order of releases; i.e., solely increasing the `<release>` is not sufficient!
+Similarly alpha, beta or release candidate (rc) versions are tagged as `{alpha|beta|rc}N/<version>` (e.g., `beta5_sfos4.2/0.3.0`) and `Release:` set to `{alpha|beta|rc}N`, which results at Jolla's SailfishOS-OBS in, e.g., `sfos-upgrade-0.3.0-1.7.1.jolla.armv7hl.rpm`.
 
-A proper way out of this dilemma is to use [an extended git tag naming scheme as described for Storeman](https://github.com/storeman-developers/harbour-storeman/wiki/Git-tag-format).
+Note that the `Release:` field must always be altered for GitHub (i.e., no two `{alpha|beta|rc|release}N` releases are allowed to exist for the same `Version:`) to achieve the correct order of releases, while the SailfishOS-OBS will do that automatically, but separately for each OBS repository!
+
+`sfosX.Y[.Z]` denotes the branch in which the tag is set and `{alpha|beta|rc|release}` the expected status of the software.  Hence other identifiers such as `adud` may be used to *not* trigger a build at GitHub and specific SailfishOS-OBS repositories, if the corresponding CI workflows are configured correspondingly (as they should).
 
 
-### Analysis of `tar_git`
+## Requirements
+
+* There must be an identifier in the tag names for releases which differentiates between the release branches, because Git tags are global for a Git repository, i.e., one cannot use the same tag name multiple times in different branches.  Hence simply use the release branch name for that.
+* Have the regular `%version` from the spec file in the tag names, because that is how the RPMs built at GitHub are named.
+* [Non-requirement] It is very useful to also use `%release` in the Git tag names, but the classical use in the form of `%version-%release` does not work if both, SailfishOS-OBS and compiling using the unaltered spec file shall be supported.  Hence the `%release` string is used as tag prefix as denoted above.
+
+
+## Analysis of `tar_git`
 
 [Documented in the Storeman Wiki](https://github.com/storeman-developers/harbour-storeman/wiki/Analysis-of-tar_git).
