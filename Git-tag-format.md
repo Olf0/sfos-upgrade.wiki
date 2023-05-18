@@ -9,12 +9,12 @@ Similarly alpha, beta or release candidate (rc) versions are tagged as `{alpha|b
 
 Note that the `Release:` field must always be altered for GitHub (i.e., no two `{alpha|beta|rc|release}N` releases are allowed to exist for the same `Version:`) to achieve the correct order of releases, while the SailfishOS-OBS will do that automatically, but separately for each OBS repository!
 
-`sfosX.Y[.Z]` denotes the branch in which the tag is set and `{alpha|beta|rc|release}` the expected status of the software.  Hence other identifiers such as `adud` may be used to *not* trigger a build at GitHub and specific SailfishOS-OBS repositories, if the corresponding CI workflows are configured correspondingly (as they should).
+`{alpha|beta|rc|release}` denotes the expected status of the software.  Hence other identifiers such as `adud` may be used to *not* trigger a build at GitHub and specific SailfishOS-OBS repositories, if the corresponding CI workflows are configured correspondingly (as they should).
 
 
 ## Requirements
 
-* There must be an identifier in the tag names for releases which differentiates between the release branches, because Git tags are global for a Git repository, i.e., one cannot use the same tag name multiple times in different branches.  Hence simply use the release branch name for that.
+* There must be an identifier in the Git tag names for releases, because Git tags are global for a Git repository, i.e., one cannot use the same tag name multiple times.  Hence simply prepend the release version to the version proper with a slash (`/`) in between for that.
 * Have the regular `%version` from the spec file in the tag names, because that is how the RPMs built at GitHub are named.
 * [Non-requirement] It is very useful to also use `%release` in the Git tag names, but the classical use in the form of `%version-%release` does not work if both, SailfishOS-OBS and compiling using the unaltered spec file shall be supported.  Hence the `%release` string is used as tag prefix as denoted above.
 
