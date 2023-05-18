@@ -5,7 +5,7 @@
 
 From 18 May 2023 on, for releases Git tags are used which must conform to `releaseN/<version>`, with `<version>` being a semantic version the `Version:` tag is set to (i.e., content of `%{version}`), plus `releaseN` set for the RPM `Release:` tag (i.e., content of `%{release}`) with `N` being a natural number ≥ 1.  For example, `release5/0.3.1` is a valid release tag name, which results at the SailfishOS-OBS ([build.sailfishos.org](https://build.sailfishos.org/)) in, e.g., `sfos-upgrade-0.3.1-1.13.1.jolla.armv7hl.rpm` as the resulting RPM file name, with its spec file initially containing `Version: 0.3.1` and `Release: release5`, but the release string is overwritten later in the build process.
 
-Similarly alpha, beta or release candidate (rc) versions are tagged as `{alpha|beta|rc}N/<version>` (e.g., `beta5_sfos4.2/0.3.0`) and `Release:` set to `{alpha|beta|rc}N`, which results at Jolla's SailfishOS-OBS in, e.g., `sfos-upgrade-0.3.0-1.7.1.jolla.armv7hl.rpm`.
+Similarly alpha, beta or release candidate (rc) versions are tagged as `{alpha|beta|rc}N/<version>` (e.g., `beta5/0.3.0`) and `Release:` set to `{alpha|beta|rc}N`, which results at Jolla's SailfishOS-OBS in, e.g., `sfos-upgrade-0.3.0-1.7.1.jolla.armv7hl.rpm`.
 
 Note that the `Release:` field must always be altered for GitHub (i.e., no two `{alpha|beta|rc|release}N` releases are allowed to exist for the same `Version:`) to achieve the correct order of releases, while the SailfishOS-OBS will do that automatically, but separately for each OBS repository!
 
