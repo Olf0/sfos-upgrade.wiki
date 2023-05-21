@@ -1,4 +1,4 @@
-<sup>This is a copy of [the same page at the Storeman Installer wiki](https://github.com/storeman-developers/harbour-storeman-installer/wiki/Git-tag-format), except for the exemplary RPM name.</sup>
+<sup>This is a copy of [the same page at the Storeman Installer wiki](https://github.com/storeman-developers/harbour-storeman-installer/wiki/Git-tag-format), except for the exemplary RPM names.</sup>
 
 
 ## Summary
